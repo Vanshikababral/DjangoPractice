@@ -1,0 +1,73 @@
+MVT - Cycle
+
+Model 
+View
+Template
+
+Create an app inside your project 
+django-admin startapp appname
+
+inside app 
+create urls.py 
+Inside settings.py - under INSTALLED_APP write your apps name 
+Inside urls.py (of project) - add this line under urls pattern - path('', include('myapp.urls')), and make sure to import include
+
+urls.py (of app)
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.hello), #route for home 
+    path('about/', views.about), #route for about 
+    path('home', views.home), #route for home with name
+    path('task/', views.task),
+    path('task2/', views.task2)
+]
+
+
+
+views.py (of app)
+from django.http import HttpResponse
+
+# Logics of 2 diff pages 
+def hello(request):
+    return HttpResponse("Hello World!")
+
+def about(request):
+    return HttpResponse("This is the about page.")
+
+def home(request):
+    name = "Vanshika"
+    return HttpResponse(f"Hello {name}")
+
+def task(request):
+    marks = 56 
+    if marks>=80:
+        return HttpResponse("Excellent")
+    if marks>=60:
+        return HttpResponse("Good")
+    if marks>=40:
+        return HttpResponse("Average")
+
+    return HttpResponse("Very Bad ")
+
+def task2(request):
+    items = {
+        'pizza': 'Pizza costs 500',
+        'burger': 'Burger costs 100',
+        'noodles': 'Noodles costs 300'
+    }
+
+    response = ""
+
+    for item in items:
+        response += f"{item}: {items[item]}<br>"
+
+    return HttpResponse(response)
+
+\\
+
+User (makes request from web) -> urls.py -> views.py -> <- Models
+   |                                          |     |
+    <----------------------------------Template      HttpResponse
+                                                
