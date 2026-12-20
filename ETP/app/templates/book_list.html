@@ -1,0 +1,9 @@
+<h2>Online Bookstore</h2>
+<p>Browse our collection of books below. You can filter by genre using url parameters</p>
+
+
+{% for book in books %}
+    <p>{{ book.title }} - {{ book.genre }}</p>
+{% empty %}
+    <p>No books found. Books will be available soon on this page. Stay tuned.</p>
+{% endfor %}
